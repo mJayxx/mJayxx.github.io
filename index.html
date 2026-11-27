@@ -3,81 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Level Design Portfolio</title>
+<title>Level Designer 김민지</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;1,500&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: quiet, cinematic, confident — a level designer's work file, not a game ad
-   IDEA: the page behaves like a level layout sheet — top-down blockout, route line, markers
-   PICTURE: an SVG top-down map with rooms, corridors and a dashed player route ending in a red objective
-   COLOUR and TYPE: charcoal ground, bone-white ink, one blood-red accent; Archivo 800 for titles, IBM Plex Sans KR for text
-   LAYOUT: sticky nav, hash-routed views (home / projects / re4r / about), full-width bands, cards with 16:9 thumbnails */
+/* VOICE: quiet, cinematic — the work leads, the site stays out of the way
+   IDEA: a game title screen — full-bleed key art, genre, title, one button
+   PICTURE: the project's key image filling the first screen under a slim bar
+   COLOUR and TYPE: charcoal ground, bone-white ink, one red accent; Archivo 800 titles, IBM Plex Sans KR text
+   LAYOUT: slim top bar (name left, menu centre), hash-routed views: home / projects / re4r / about */
 :root{color-scheme:dark;--bg:#121311;--bg2:#1a1b18;--line:#2c2e29;--ink:#ece6da;--mute:#a39d90;--red:#c8322a;--grid:#1f211d}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 h1,h2,h3{font-family:Archivo,"IBM Plex Sans KR",sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(36px,6vw,52px)}
+h1{font-size:clamp(34px,6vw,52px)}
 h2{font-size:clamp(28px,4vw,40px)}
 h3{font-size:20px;line-height:1.25}
 p{margin:0 0 1em;max-width:68ch}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .mute{color:var(--mute)}
-.small{font-size:14px}
-
-/* nav */
-header{position:sticky;top:0;z-index:5;background:rgba(18,19,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:10px max(5vw,16px)}
-.logo{font-family:Archivo,sans-serif;font-weight:800;font-size:18px;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
-.logo i{width:12px;height:12px;background:var(--red);display:inline-block;transform:rotate(45deg)}
-.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
-.nav a.l{display:flex;align-items:center;min-height:44px;padding:0 14px;text-decoration:none;color:var(--mute);border-radius:6px}
-.nav a.l:hover,.nav a.l[aria-current=page]{color:var(--ink);background:var(--bg2)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
-/* views */
+/* ===== 상단 바 ===== */
+header{position:sticky;top:0;z-index:5;background:rgba(18,19,17,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 24px;padding:6px max(5vw,16px)}
+.name{text-decoration:none;display:flex;align-items:baseline;gap:8px;min-height:44px;align-items:center;white-space:nowrap}
+.name b{font-family:Archivo,sans-serif;font-weight:800;font-size:19px}
+.name span{font-size:17px;color:var(--mute)}
+.bar ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.bar a.l{display:flex;align-items:center;min-height:44px;padding:0 16px;text-decoration:none;color:var(--mute);font-weight:600}
+.bar a.l:hover,.bar a.l[aria-current=page]{color:var(--ink)}
+
+/* ===== 홈 히어로 (이미지 + 장르 + 제목 + See Project) ===== */
+.hero{position:relative;height:calc(100vh - 57px);min-height:440px;overflow:hidden;display:flex;align-items:center;background:#0b0c0a}
+.hero .ph{position:absolute;inset:0;display:grid;place-items:start end;padding:16px 20px;color:#55584f;font-size:14px;background:repeating-linear-gradient(135deg,#161714 0 14px,#121311 14px 28px)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 70%)}
+.hero-text{position:relative;z-index:1;padding:0 max(5vw,16px) 0 clamp(16px,28vw,560px)}
+.genre{display:inline-block;font-family:Archivo,sans-serif;font-style:italic;font-weight:500;font-size:clamp(17px,2vw,22px);text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+.hero h1{font-size:clamp(44px,7vw,92px);margin:6px 0 24px;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:2px solid #fff;border-radius:99px;color:#fff;text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.pill:hover{background:#fff;color:#111}
+@media(max-width:700px){.hero-text{padding-left:max(5vw,16px)}}
+
+/* ===== 프로젝트 영상 (가로 전체) ===== */
+.sec-title{margin-bottom:24px}
+.pv{display:block;text-decoration:none;margin-bottom:40px}
+.media{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0b0c0a;border:1px solid var(--line)}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph2{position:absolute;inset:0;display:grid;place-items:center;color:#55584f;font-size:14px;background:repeating-linear-gradient(135deg,#161714 0 14px,#121311 14px 28px)}
+.pv:hover .media{border-color:var(--red)}
+.pv .info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding-top:16px}
+.pv .info h3{font-size:clamp(22px,3vw,30px)}
+.pv .info p{margin:0;color:var(--mute)}
+.about-band{text-align:center;padding-bottom:80px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:0 36px;border-radius:6px;text-decoration:none;font-weight:600;font-size:18px;background:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+
+/* ===== 상세 페이지 ===== */
 .view{display:none}.view.on{display:block}
-
-/* hero */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero .tag{font-size:15px;color:var(--mute);margin-bottom:14px}
-.hero h1 span{color:var(--red)}
-.hero p.lead{font-size:17px;margin-top:20px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:6px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
-.btn.p{background:var(--red);border-color:var(--red);color:#fff}
-.btn:hover{border-color:var(--ink)}
-.map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:var(--bg2)}
-.route{stroke-dasharray:6 8;animation:march 1.6s linear infinite}
-@keyframes march{to{stroke-dashoffset:-28}}
-@media(prefers-reduced-motion:reduce){.route{animation:none}}
-
-/* section head */
-.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:28px;border-top:1px solid var(--line);padding-top:24px}
-.shead a{color:var(--mute);text-decoration:none;min-height:44px;display:flex;align-items:center}
-.shead a:hover{color:var(--ink)}
-
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px}
-.card{display:block;text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color .2s}
-.card:hover{border-color:var(--red)}
-.card:hover .thumb{filter:brightness(1.12)}
-.card .body{padding:18px 20px 22px}
-.card .body p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tags span{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:2px 10px}
-.thumb{aspect-ratio:16/9;background:repeating-linear-gradient(135deg,var(--grid) 0 12px,var(--bg2) 12px 24px);display:grid;place-items:center;color:var(--mute);font-size:14px;transition:filter .2s;border-bottom:1px solid var(--line)}
-.thumb.sq{aspect-ratio:1/1;border-radius:10px;border:1px solid var(--line)}
-.about-card{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;align-items:center;padding:20px}
-.about-card .thumb{aspect-ratio:1/1;border:1px solid var(--line);border-radius:8px}
-
-/* detail pages */
 .back{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;margin-bottom:12px}
 .back:hover{color:var(--ink)}
+.box{aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--mute);font-size:14px;background:repeating-linear-gradient(135deg,var(--grid) 0 12px,var(--bg2) 12px 24px)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:28px 0}
 .facts div{background:var(--bg2);padding:14px 18px}
 .facts dt{font-size:13px;color:var(--mute)}
@@ -87,98 +79,80 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:16px}
 .cap{font-size:14px;color:var(--mute);margin-top:8px}
 .note{font-size:13px;color:var(--mute);margin-top:32px}
-.profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
+
+/* ===== About ===== */
+.about{max-width:760px}
+.statement{margin:32px 0 48px;font-size:clamp(17px,2vw,20px);line-height:1.9}
+.statement p{margin:0 0 1.4em}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:15px;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;margin:0}
+.contact dt{color:var(--mute);display:flex;align-items:center;min-height:44px}
+.contact dd{margin:0}
 .contact a{display:inline-flex;min-height:44px;align-items:center}
-
-/* title + menu */
-.site-title{text-align:center;padding:28px 16px 18px}
-.site-title a{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(24px,4vw,36px);text-decoration:none;letter-spacing:.02em}
-.nav{justify-content:center}
-
-/* video hero */
-.vhero{position:relative;height:calc(100vh - 150px);min-height:420px;overflow:hidden;background:#0b0c0a;display:grid;place-items:center}
-.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ph{position:absolute;inset:0;display:grid;place-items:center;color:#55584f;font-size:14px;background:repeating-linear-gradient(135deg,#161714 0 14px,#121311 14px 28px)}
-.vhero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(0,0,0,.55))}
-.vhero-text{position:relative;z-index:1;text-align:center;padding:0 16px}
-.vhero-text p{margin:14px auto 0;color:var(--mute)}
-.scroll-cue{position:absolute;z-index:1;bottom:20px;left:50%;transform:translateX(-50%);color:var(--mute);font-size:14px}
-
-.ph-corner{place-items:start;padding:16px 20px}
-/* full-width project videos */
-.sec-title{margin-bottom:24px}
-.pv{display:block;text-decoration:none;margin-bottom:40px}
-.pv .media{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#0b0c0a;border:1px solid var(--line)}
-.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pv .media .ph{transition:filter .2s}
-.pv:hover .media{border-color:var(--red)}
-.pv .info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding-top:16px}
-.pv .info h3{font-size:clamp(22px,3vw,30px)}
-.pv .info p{margin:0;color:var(--mute)}
-.about-band{text-align:center;padding-bottom:80px}
-.btn.big{min-height:56px;padding:0 36px;font-size:18px}
+.about .sec{grid-template-columns:140px minmax(0,1fr);align-items:center}
 
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
 footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 
-@media(max-width:900px){.hero,.profile{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.about-card{grid-template-columns:minmax(0,1fr)}.about-card .thumb{max-width:160px}.nav a.l{padding:0 10px}}
+@media(max-width:900px){.sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.bar{grid-template-columns:minmax(0,1fr)}.name{justify-content:center}.about .sec{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<div class="site-title"><a href="#home">MINJI · LEVEL DESIGN</a></div>
 <header>
-  <nav class="nav" aria-label="주요 메뉴">
+  <nav class="bar" aria-label="주요 메뉴">
+    <a class="name" href="#home"><b>Level Designer</b><span>김민지</span></a>
     <ul>
       <li><a class="l" href="#home" data-v="home">Home</a></li>
       <li><a class="l" href="#projects" data-v="projects">Projects</a></li>
       <li><a class="l" href="#about" data-v="about">About Me</a></li>
     </ul>
+    <span></span>
   </nav>
 </header>
 
 <main>
-<!-- HOME -->
+<!-- ================= HOME ================= -->
 <section class="view" id="v-home">
-  <!-- 히어로: 배경 영상 + 텍스트. 영상 파일이 준비되면 아래 video 태그의 src를 채우세요 -->
-  <div class="vhero">
-    <video class="bgv" autoplay muted loop playsinline aria-hidden="true"><!-- <source src="hero.mp4" type="video/mp4"> --></video>
-    <div class="ph ph-corner">히어로 배경 영상 자리</div>
-    <div class="vhero-text">
-      <h1>플레이어가 걷는 길을 설계합니다</h1>
-      <p>Level Designer Portfolio</p>
+  <!-- 히어로 이미지: hero.jpg 파일을 index.html과 같은 곳에 올리면 자동으로 표시됩니다 -->
+  <div class="hero">
+    <div class="ph">히어로 이미지 자리 (hero.jpg)</div>
+    <img src="hero.jpg" alt="" onerror="this.remove()">
+    <div class="hero-text">
+      <span class="genre">Survival Horror, TPS</span>
+      <h1>Resident Evil 4<br>Chapter 8</h1>
+      <a class="pill" href="#re4r">See Project <span aria-hidden="true">›</span></a>
     </div>
-    <span class="scroll-cue">Scroll ↓</span>
   </div>
 
   <div class="band"><div class="wrap">
     <h2 class="sec-title">Projects</h2>
-    <div id="home-projects"></div>
+    <div class="list-projects"></div>
   </div></div>
 
   <div class="band about-band"><div class="wrap">
-    <a class="btn p big" href="#about">About Me →</a>
+    <a class="btn" href="#about">About Me →</a>
   </div></div>
 </section>
 
-<!-- PROJECTS -->
+<!-- ================= PROJECTS ================= -->
 <section class="view" id="v-projects">
   <div class="band"><div class="wrap">
     <h1>Projects</h1>
-    <p class="mute" style="margin-top:14px">카드를 누르면 상세 페이지로 이동합니다.</p>
-    <div class="grid" id="all-projects" style="margin-top:32px"></div>
+    <div class="list-projects" style="margin-top:32px"></div>
   </div></div>
 </section>
 
-<!-- RE4R DETAIL -->
+<!-- ================= RE4R 상세 ================= -->
 <section class="view" id="v-re4r">
   <div class="band"><div class="wrap">
     <a class="back" href="#projects">← Projects</a>
     <h1>Resident Evil 4 Remake<br>Chapter 8 역기획</h1>
     <p class="mute" style="margin-top:16px">레지던트 이블 4 리메이크 Chapter 8의 레벨을 분석하고 언리얼 엔진 5에서 직접 재구현한 역기획 프로젝트입니다.</p>
 
-    <div class="thumb" style="margin-top:28px;border:1px solid var(--line);border-radius:10px">대표 플레이 영상 (16:9)</div>
+    <div class="box" style="margin-top:28px">대표 플레이 영상 (16:9)</div>
 
     <dl class="facts">
       <div><dt>유형</dt><dd>레벨 역기획 · 재구현</dd></div>
@@ -189,15 +163,14 @@ footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-f
 
     <div class="sec">
       <h2>기획 의도</h2>
-      <div><p>이 역기획에서 무엇을 확인하고 싶었는지 적어 주세요. 예를 들어 원작의 전투 공간이 어떻게 긴장과 휴식을 번갈아 만드는지, 컴패니언과 함께 움직이는 동선이 어떻게 설계됐는지 같은 질문입니다.</p></div>
+      <div><p>이 역기획에서 무엇을 확인하고 싶었는지 적어 주세요.</p></div>
     </div>
 
     <div class="sec">
       <h2>원작 레벨 분석</h2>
       <div>
         <p>탑뷰 맵 위에 구역, 동선, 전투 지점, 기믹 위치를 표시하고 구역별로 설명합니다.</p>
-        <div class="thumb" style="border:1px solid var(--line);border-radius:10px">원작 탑뷰 분석도</div>
-        <p class="cap">구역별 페이싱 그래프나 흐름도를 함께 넣으면 좋습니다.</p>
+        <div class="box">원작 탑뷰 분석도</div>
       </div>
     </div>
 
@@ -212,15 +185,15 @@ footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-f
           <li>원작 레온·애슐리 메시를 블렌더로 추출해 플레이어와 컴패니언 외관 교체</li>
         </ul>
         <div class="two">
-          <div><div class="thumb" style="border:1px solid var(--line);border-radius:10px">블록아웃</div><p class="cap">블록아웃 단계</p></div>
-          <div><div class="thumb" style="border:1px solid var(--line);border-radius:10px">최종</div><p class="cap">비주얼 적용 후</p></div>
+          <div><div class="box">블록아웃</div><p class="cap">블록아웃 단계</p></div>
+          <div><div class="box">최종</div><p class="cap">비주얼 적용 후</p></div>
         </div>
       </div>
     </div>
 
     <div class="sec">
       <h2>설계 포인트</h2>
-      <div><p>엄폐물·난간 배치처럼 직접 판단해서 결정한 부분과 그 이유를 적어 주세요. 원작과 다르게 바꾼 점이 있다면 여기서 설명하면 좋습니다.</p></div>
+      <div><p>직접 판단해서 결정한 부분과 그 이유를 적어 주세요.</p></div>
     </div>
 
     <div class="sec">
@@ -228,57 +201,51 @@ footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-f
       <div><p>작업하며 배운 점, 다시 한다면 바꿀 점을 짧게 정리합니다.</p></div>
     </div>
 
-    <p class="note">회색 상자와 안내 문구는 자리 표시용입니다. 이미지·영상과 실제 내용으로 교체해 주세요.</p>
+    <p class="note">회색 상자와 안내 문구는 자리 표시용입니다.</p>
   </div></div>
 </section>
 
-<!-- ABOUT -->
+<!-- ================= ABOUT ================= -->
 <section class="view" id="v-about">
-  <div class="band"><div class="wrap">
-    <a class="back" href="#home">← Home</a>
-    <div class="profile">
-      <div class="thumb sq">프로필 사진</div>
-      <div>
-        <h1>About Me</h1>
-        <p style="margin-top:20px;font-size:17px">영상·애니메이션 기획에서 출발해 게임 레벨 디자인으로 진로를 정했습니다. 다양한 콘텐츠를 기획한 경험을 바탕으로, 매체와 장르마다 맞는 문법을 찾아 공간에 적용하는 것을 강점으로 삼고 있습니다.</p>
+  <div class="band"><div class="wrap about">
+    <h1>About Me</h1>
 
-        <div class="sec" style="grid-template-columns:minmax(0,1fr)">
-          <h3>Experience</h3>
-          <ul>
-            <li>필름, 텔레비전 앤 미디어 전공 졸업 (졸업작품: 애니메이션)</li>
-            <li>상업 모바일 게임 스토리보드 작업 참여</li>
-            <li>게임 동아리 게임잼 참여</li>
-          </ul>
-        </div>
-        <div class="sec" style="grid-template-columns:minmax(0,1fr)">
-          <h3>Tools</h3>
-          <div class="tags"><span>Unreal Engine 5</span><span>Blueprint</span><span>Blender</span></div>
-        </div>
-        <div class="sec contact" style="grid-template-columns:minmax(0,1fr)">
-          <h3>Contact</h3>
-          <p>Email: <a href="mailto:your@email.com">your@email.com</a></p>
-        </div>
-      </div>
+    <div class="statement">
+      <p>레벨 디자인은 게임의 모든 것이 펼쳐지는 무대입니다.<br>
+      전투도, 내러티브도 결국 공간 안에서 플레이어를 만납니다.<br>
+      무대가 흔들리면 그 위의 모든 것이 힘을 잃고 맙니다.</p>
+      <p>플레이어가 무대 위를 누비며 막이 내리는 순간까지 몰입할 수 있는 세계를 만드는 레벨 디자이너가 되기를 소망합니다.</p>
+    </div>
+
+    <div class="sec">
+      <h3>Tools</h3>
+      <div class="tags"><span>Unreal Engine 5</span><span>Blueprint</span><span>Blender</span><span>Dart</span></div>
+    </div>
+
+    <!-- ▼ 연락처: 아래 두 줄의 이메일·전화번호를 본인 것으로 바꾸세요 (href 안과 화면 글자 둘 다) -->
+    <div class="sec contact">
+      <h3>Contact</h3>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:mjniikim@gmail.com">mjniikim@gmail.com</a></dd>
+      </dl>
     </div>
   </div></div>
 </section>
 </main>
 
 <footer class="band" style="padding-block:24px"><div class="wrap">
-  <span class="mute small">© 2026 Minji. Level Design Portfolio</span>
-  <a href="#top" id="totop">Back to top ↑</a>
+  <span class="mute" style="font-size:14px">© 2026 김민지. Level Design Portfolio</span>
+  <a href="#home" id="totop">Back to top ↑</a>
 </div></footer>
 
 <script>
 {
+  // 프로젝트 목록. 영상이 준비되면 video:'re4r.mp4' 처럼 넣으세요
   const projects=[
-    {id:'re4r',title:'Resident Evil 4 Remake — Chapter 8',sub:'레벨 역기획 · UE5 재구현',tags:['역기획','TPS','UE5']}
+    {id:'re4r',title:'Resident Evil 4 Remake — Chapter 8',sub:'레벨 역기획 · UE5 재구현',video:''}
   ];
-  const card=p=>`<a class="card" href="#${p.id}"><div class="thumb">썸네일 (16:9)</div><div class="body"><h3>${p.title}</h3><p>${p.sub}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></a>`;
-  // 영상 파일이 준비되면 projects 항목에 video:'re4r.mp4' 처럼 넣으세요
-  const big=p=>`<a class="pv" href="#${p.id}"><div class="media">${p.video?`<video src="${p.video}" autoplay muted loop playsinline></video>`:'<div class="ph">프로젝트 영상 자리 (가로 전체)</div>'}</div><div class="info"><h3>${p.title}</h3><p>${p.sub}</p></div></a>`;
-  document.getElementById('home-projects').innerHTML=projects.map(big).join('');
-  document.getElementById('all-projects').outerHTML='<div id="all-projects" style="margin-top:32px">'+projects.map(big).join('')+'</div>';
+  const big=p=>`<a class="pv" href="#${p.id}"><div class="media">${p.video?`<video src="${p.video}" autoplay muted loop playsinline></video>`:'<div class="ph2">프로젝트 영상 자리 (가로 전체)</div>'}</div><div class="info"><h3>${p.title}</h3><p>${p.sub}</p></div></a>`;
+  for(const el of document.querySelectorAll('.list-projects'))el.innerHTML=projects.map(big).join('');
 
   const views=['home','projects','re4r','about'];
   const show=()=>{
@@ -286,7 +253,7 @@ footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-f
     if(!views.includes(v))v='home';
     for(const n of views)document.getElementById('v-'+n).classList.toggle('on',n===v);
     const nav=v==='re4r'?'projects':v;
-    for(const a of document.querySelectorAll('.nav a.l'))a.toggleAttribute('aria-current',a.dataset.v===nav),a.dataset.v===nav&&a.setAttribute('aria-current','page');
+    for(const a of document.querySelectorAll('.bar a.l')){if(a.dataset.v===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
     window.scrollTo(0,0);
   };
   window.addEventListener('hashchange',show);
