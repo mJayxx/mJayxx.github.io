@@ -61,6 +61,14 @@ header{position:sticky;top:0;z-index:5;background:rgba(18,19,17,.94);backdrop-fi
 .pv .info{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;padding-top:16px}
 .pv .info h3{font-size:clamp(22px,3vw,30px)}
 .pv .info p{margin:0;color:var(--mute)}
+.pcard{position:relative;display:flex;align-items:center;aspect-ratio:16/9;max-height:80vh;width:100%;border-radius:8px;overflow:hidden;text-decoration:none;margin-bottom:32px;border:1px solid var(--line);background:#0b0c0a}
+.pcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pcard::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,.1) 70%);transition:background .3s}
+.pcard:hover img{transform:scale(1.03)}
+.pcard:hover::after{background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+.pcard-text{position:relative;z-index:1;padding:0 clamp(20px,6vw,80px)}
+.pcard-text h2{font-size:clamp(26px,4.4vw,60px);color:#fff;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.pcard img{transition:none}}
 .about-band{text-align:center;padding-bottom:80px}
 .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 36px;border-radius:6px;text-decoration:none;font-weight:600;font-size:18px;background:var(--red);color:#fff}
 .btn:hover{filter:brightness(1.1)}
@@ -125,7 +133,7 @@ footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-f
     <img src="hero.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://img.youtube.com/vi/B2Ic_vytYxE/maxresdefault.jpg'}else this.remove()">
     <div class="hero-text">
       <span class="genre">Survival Horror, TPS</span>
-      <h1>Re4R<br>Castle Level Recreation</h1>
+      <h1>Resident Evil 4 Remake<br>Castle Level Recreation</h1>
       <a class="pill" href="#re4r">See Project <span aria-hidden="true">›</span></a>
     </div>
   </div>
@@ -144,7 +152,7 @@ footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-f
 <section class="view" id="v-projects">
   <div class="band"><div class="wrap">
     <h1>Projects</h1>
-    <div class="list-projects" style="margin-top:32px"></div>
+    <div id="proj-cards" style="margin-top:32px"></div>
   </div></div>
 </section>
 
@@ -153,7 +161,7 @@ footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-f
   <div class="band"><div class="wrap">
     <a class="back" href="#projects">← Projects</a>
     <h1>Resident Evil 4 Remake 역기획</h1>
-    <p class="mute" style="margin-top:16px">레지던트 이블 4 리메이크 Chapter 8의 레벨을 분석하고 언리얼 엔진 5에서 재구현한 역기획 프로젝트입니다.</p>
+    <p class="mute" style="margin-top:16px">레지던트 이블 4 리메이크 Chapter 8의 레벨을 분석하고 언리얼 엔진 5에서 직접 재구현한 역기획 프로젝트입니다.</p>
 
     <!-- 대표 플레이 영상 (유튜브) -->
     <div class="yt" style="margin-top:28px">
@@ -196,7 +204,8 @@ footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-f
     <div class="sec contact">
       <h3>Contact</h3>
       <dl>
-        <dt>Email</dt><dd><a href="mailto:mjniikim@gmail.com">mjniikim@gmail.com</a></dd>
+        <dt>Email</dt><dd><a href="mailto:your@email.com">your@email.com</a></dd>
+        <dt>Phone</dt><dd><a href="tel:010-0000-0000">010-0000-0000</a></dd>
       </dl>
     </div>
   </div></div>
@@ -212,10 +221,13 @@ footer a{color:var(--mute);text-decoration:none;min-height:44px;display:inline-f
 {
   // 프로젝트 목록. 짧은 mp4 영상을 올리면 video:'re4r.mp4' 처럼 넣으세요 (없으면 유튜브 썸네일 표시)
   const projects=[
-    {id:'re4r',title:'Resident Evil 4 Remake<br>Castle Level Recreation',video:'',yt:'B2Ic_vytYxE'}
+    {id:'re4r',title:'Resident Evil 4 Remake<br>Castle Level Recreation',video:'',yt:'B2Ic_vytYxE',img:'hero.jpg',genre:'Survival Horror, TPS'}
   ];
   const big=p=>`<a class="pv" href="#${p.id}"><div class="media">${p.video?`<video src="${p.video}" autoplay muted loop playsinline></video>`:`<div class="ph2">프로젝트 영상 자리</div><img src="https://img.youtube.com/vi/${p.yt}/maxresdefault.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="this.remove()">`}</div><div class="info"><h3>${p.title}</h3></div></a>`;
   for(const el of document.querySelectorAll('.list-projects'))el.innerHTML=projects.map(big).join('');
+  // Projects 페이지: 이미지 위에 장르·제목, 이미지 전체를 누르면 상세 페이지로 이동
+  const ov=p=>`<a class="pcard" href="#${p.id}"><div class="ph2">프로젝트 이미지 자리 (${p.img})</div><img src="${p.img}" alt="" onerror="this.remove()"><div class="pcard-text"><span class="genre">${p.genre}</span><h2>${p.title}</h2></div></a>`;
+  document.getElementById('proj-cards').innerHTML=projects.map(ov).join('');
 
   const views=['home','projects','re4r','about'];
   const show=()=>{
